@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Топ-10 цитат</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🏆 Топ-10 самых популярных цитат</h1>
+    <ul>
+        {% for quote in quotes %}
+            <li>
+                <strong>"{{ quote.text }}"</strong><br>
+                — {{ quote.source.name }} ({{ quote.source.get_type_display }})<br>
+                <em>Лайков: {{ quote.likes }} | Просмотров: {{ quote.views }}</em>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'quotes:random_quote' %}">← Назад</a>
+</body>
+</html>
